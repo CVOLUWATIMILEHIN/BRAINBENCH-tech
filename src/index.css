@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brainbench Swiss-Institutional Enterprise Palette */
+  --color-brand-blue: #0B4FD8;
+  --color-brand-blue-dark: #0738A1;
+  --color-brand-blue-soft: #EEF4FF;
+  --color-brand-red: #C81E2B;
+  --color-brand-red-dark: #9F1420;
+  --color-brand-navy: #071120;
+  --color-brand-navy-surface: #0D1B30;
+  --color-brand-navy-border: #1C2E4A;
+  --color-surface-canvas: #FFFFFF;
+  --color-surface-subtle: #F7F8FA;
+  --color-surface-paper: #FAF9F6;
+  --color-ink-primary: #09111E;
+  --color-ink-secondary: #435066;
+  --color-ink-muted: #64748B;
+  --color-hairline: #E2E6ED;
+
+  /* Typography (2+1 Rule) */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-surface-canvas);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-rule {
+  border-color: var(--color-hairline);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
