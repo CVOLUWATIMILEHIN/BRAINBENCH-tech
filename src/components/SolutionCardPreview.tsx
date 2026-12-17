@@ -9,6 +9,7 @@ import {
   HeartPulse,
   LayoutGrid,
   ShieldCheck,
+  Vote,
   Wallet,
   type LucideIcon,
 } from 'lucide-react';
@@ -103,6 +104,14 @@ export const SOLUTION_CARD_META: Record<string, SolutionCardVisualMeta> = {
     badgeBg: 'bg-[#0369A1]',
     Icon: CalendarClock,
   },
+  'election-ultra': {
+    shortTitle: 'ELECTION ULTRA',
+    sectorTag: 'Verified E-Voting',
+    shortDesc:
+      'Run student union, association, and cooperative elections online—verified voters, one ballot each, live results, and audit trail.',
+    badgeBg: 'bg-[#1D4ED8]',
+    Icon: Vote,
+  },
 };
 
 interface SolutionCardPreviewProps {
@@ -177,7 +186,8 @@ export function SolutionCardPreview({
 
   // Official uploaded screenshots (PORTAL PRO, LMS E-LIBRARY, O'LEVEL VERIFICATION, or CMS uploads)
   if (screenshotUrl) {
-    const isDarkScreen = slug === 'olevel-result-verification-system';
+    const isDarkScreen =
+      slug === 'olevel-result-verification-system' || slug === 'election-ultra';
     return (
       <div
         className={`relative aspect-[16/10] w-full overflow-hidden border-b border-[#E6ECF4] ${

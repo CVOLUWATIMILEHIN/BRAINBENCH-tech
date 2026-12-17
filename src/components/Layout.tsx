@@ -700,7 +700,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     Product Catalogue ({products.length})
                   </Link>
                 </li>
-                {products.slice(0, 8).map((p) => (
+                {products.slice(0, 11).map((p) => (
                   <li key={p.slug}>
                     <Link to={`/products/${p.slug}`} className="text-slate-400 hover:text-white transition-colors">
                       {p.name}

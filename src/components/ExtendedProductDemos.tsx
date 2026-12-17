@@ -628,3 +628,187 @@ export function ETimetableDemo() {
     </div>
   );
 }
+
+/* ============================================================================
+ * 11. ELECTION ULTRA — Verified Ballot, Turnout Tracker & Audit Trail
+ * ============================================================================ */
+interface ElectionCandidate {
+  id: string;
+  initials: string;
+  name: string;
+  votes: number;
+}
+
+const INITIAL_ELECTION_CANDIDATES: ElectionCandidate[] = [
+  { id: 'ao', initials: 'AO', name: 'Amaka Obi', votes: 693 },
+  { id: 'tb', initials: 'TB', name: 'Tunde Bello', votes: 398 },
+  { id: 'ce', initials: 'CE', name: 'Chidi Eze', votes: 193 },
+];
+
+export function ElectionUltraDemo() {
+  const [candidates, setCandidates] = useState<ElectionCandidate[]>(INITIAL_ELECTION_CANDIDATES);
+  const [voterId, setVoterId] = useState('SUG-2026-0842');
+  const [selectedCandidateId, setSelectedCandidateId] = useState<string>('ao');
+  const [hasVoted, setHasVoted] = useState(false);
+
+  const totalVotes = candidates.reduce((acc, c) => acc + c.votes, 0);
+  const eligibleVoters = 1950;
+  const turnoutPct = Math.round((totalVotes / eligibleVoters) * 100);
+
+  const castDemoBallot = () => {
+    if (hasVoted || !voterId.trim()) return;
+    setCandidates((prev) =>
+      prev.map((c) => (c.id === selectedCandidateId ? { ...c, votes: c.votes + 1 } : c))
+    );
+    setHasVoted(true);
+  };
+
+  const resetElectionDemo = () => {
+    setCandidates(INITIAL_ELECTION_CANDIDATES);
+    setHasVoted(false);
+  };
+
+  return (
+    <div className="bg-[#071535] text-white border border-[#1E3566] overflow-hidden">
+      <div className="px-5 py-3 bg-[#051029] border-b border-[#1E3566] flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 text-xs font-mono">
+          <span className="font-semibold text-white">ELECTION ULTRA</span>
+          <span className="text-slate-600">/</span>
+          <span className="text-slate-300">Students&apos; Union 2026 · President</span>
+        </div>
+        <span className="text-[11px] font-mono text-emerald-400">
+          VOTING LIVE · ONE BALLOT PER VERIFIED VOTER
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 lg:divide-x divide-[#1E3566]">
+        {/* Left: Voter Accreditation & Ballot Submission */}
+        <div className="lg:col-span-6 p-5 sm:p-6 space-y-5">
+          <div>
+            <p className="font-mono text-[11px] text-[#93C5FD]">STEP 01 · ACCREDITED VOTER ID</p>
+            <input
+              type="text"
+              value={voterId}
+              disabled={hasVoted}
+              onChange={(e) => setVoterId(e.target.value)}
+              placeholder="Enter member or matric number"
+              className="mt-2 w-full px-3.5 py-2.5 text-xs font-mono bg-[#0B1E4A] border border-[#284580] text-white rounded-[4px] disabled:opacity-60"
+            />
+          </div>
+
+          <div>
+            <p className="font-mono text-[11px] text-[#93C5FD] mb-2">
+              STEP 02 · SELECT CANDIDATE (PRESIDENT)
+            </p>
+            <div className="space-y-2.5">
+              {candidates.map((cand) => {
+                const chosen = cand.id === selectedCandidateId;
+                return (
+                  <button
+                    key={cand.id}
+                    type="button"
+                    disabled={hasVoted}
+                    onClick={() => setSelectedCandidateId(cand.id)}
+                    className={`w-full flex items-center justify-between px-4 py-3 rounded-[6px] border text-left transition-colors cursor-pointer disabled:cursor-default ${
+                      chosen
+                        ? 'bg-[#1D4ED8]/30 border-[#60A5FA] text-white'
+                        : 'bg-[#0B1E4A]/70 border-[#1E3566] text-slate-300 hover:border-[#3B82F6]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-full bg-[#1D4ED8] text-white text-xs font-bold flex items-center justify-center">
+                        {cand.initials}
+                      </span>
+                      <span className="text-sm font-semibold">{cand.name}</span>
+                    </div>
+                    <span className="text-xs font-mono text-[#93C5FD]">
+                      {chosen ? 'Selected' : 'Select'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            {!hasVoted ? (
+              <button
+                type="button"
+                onClick={castDemoBallot}
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-white text-[#071535] hover:bg-[#E2ECFA] rounded-[5px] cursor-pointer transition-colors"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[#1D4ED8]" />
+                Submit Verified Ballot
+              </button>
+            ) : (
+              <>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                  <ShieldCheck className="w-4 h-4" />
+                  Ballot recorded in audit trail · Duplicate vote blocked
+                </span>
+                <button
+                  type="button"
+                  onClick={resetElectionDemo}
+                  className="text-xs font-mono text-[#93C5FD] underline cursor-pointer"
+                >
+                  Reset demo ballot
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Right: Live Results & Audit Turnout Sheet */}
+        <div className="lg:col-span-6 p-5 sm:p-6 bg-white text-[#09111E] flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-200">
+              <div>
+                <p className="text-xs text-slate-500">Students&apos; Union 2026</p>
+                <h4 className="text-lg font-extrabold text-[#09111E]">Live Electoral Tally</h4>
+              </div>
+              <span className="text-xs font-mono font-semibold text-emerald-700">
+                Voting Live
+              </span>
+            </div>
+
+            <div className="mt-5 space-y-4">
+              {candidates.map((cand) => {
+                const pct = Math.round((cand.votes / totalVotes) * 100);
+                return (
+                  <div key={cand.id}>
+                    <div className="flex items-center justify-between text-sm font-semibold text-[#09111E]">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-7 h-7 rounded-full bg-blue-50 text-[#1D4ED8] text-xs font-bold flex items-center justify-center">
+                          {cand.initials}
+                        </span>
+                        <span>{cand.name}</span>
+                      </div>
+                      <span className="font-mono tabular-nums text-[#09111E]">
+                        {pct}% ({cand.votes.toLocaleString()})
+                      </span>
+                    </div>
+                    <div className="mt-2 h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-[#1D4ED8] rounded-full transition-all duration-300"
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-600 tabular-nums">
+            <span>
+              <strong className="text-[#09111E]">{totalVotes.toLocaleString()}</strong> of{' '}
+              {eligibleVoters.toLocaleString()} voted
+            </span>
+            <span>{turnoutPct}% turnout · Audit trail logged</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+

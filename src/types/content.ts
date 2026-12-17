@@ -38,6 +38,7 @@ export type ProductDemoKey =
   | 'ultra-cbt'
   | 'portal-pro'
   | 'lms-e-library'
+  | 'election-ultra'
   | 'hotel-management-system'
   | 'hospital-management-system'
   | 'result-verification-system'
@@ -57,6 +58,7 @@ export interface ProductItem {
   overview: string;
   positioning: string;
   screenshotUrl?: string;
+  externalUrl?: string;
   demoEnquiryDestination: string;
   featured?: boolean;
   specificationNote?: string;

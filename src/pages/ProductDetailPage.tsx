@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { ProductInteractiveDemo } from '../components/ProductInteractiveDemo';
@@ -146,6 +146,20 @@ export function ProductDetailPage() {
                 >
                   Request a Demo <ArrowRight className="w-4 h-4" />
                 </a>
+                {product.externalUrl && (
+                  <a
+                    href={product.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-[3px] border transition-colors whitespace-nowrap ${
+                      isDarkHero
+                        ? 'text-white border-white/30 hover:bg-white/10'
+                        : 'text-[#09111E] border-[#CBD5E1] hover:border-[#09111E]'
+                    }`}
+                  >
+                    Visit {product.name} <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
                 <a
                   href="#live-workspace"
                   className={`inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap ${

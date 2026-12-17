@@ -3,6 +3,7 @@ import { BookOpen, CheckCircle2, RotateCcw, Search } from 'lucide-react';
 import { ProductDemoKey } from '../types/content';
 import {
   ETimetableDemo,
+  ElectionUltraDemo,
   HospitalMgtDemo,
   HotelMgtDemo,
   OLevelVerificationDemo,
@@ -977,6 +978,8 @@ export function ProductInteractiveDemo({
         return <PayrollDemo />;
       case 'e-timetable-system':
         return <ETimetableDemo />;
+      case 'election-ultra':
+        return <ElectionUltraDemo />;
       default:
         return (
           <div className="bg-[#080F1C] text-white border border-[#1E2F4C] p-8">

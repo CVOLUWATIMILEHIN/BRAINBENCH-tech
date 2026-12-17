@@ -1225,6 +1225,126 @@ export const EXPANDED_PRODUCTS: ProductItem[] = [
       },
     ],
   },
+  {
+    id: 'prod-election-ultra',
+    slug: 'election-ultra',
+    demoKey: 'election-ultra',
+    name: 'Election Ultra',
+    category: 'Digital Voting & Election Platform',
+    industryCategory: 'Digital Platforms & Institutional Systems',
+    tagline:
+      'Elections your members can trust — online voting for student unions, associations, and cooperatives with verified voters, one ballot each, live results, and an audit trail.',
+    overview:
+      'Engineered by Brainbench Technology and live at electionultra.com, Election Ultra enables electoral committees across universities, colleges, professional associations, and cooperative societies to conduct transparent digital elections—from accredited voter registers and single-ballot enforcement through live turnout tracking and auditable result sheets.',
+    positioning:
+      'Built for trustworthy institutional elections where voter accreditation, one-member-one-vote integrity, and real-time verifiable results are non-negotiable.',
+    screenshotUrl: '/assets/aistudio/image_34327ea6.png',
+    externalUrl: 'https://electionultra.com/',
+    demoEnquiryDestination: '/contact?type=Product+Demo&product=Election+Ultra',
+    featured: true,
+    specificationNote:
+      'Available at electionultra.com for direct institutional onboarding (pay per election or subscription) as well as dedicated organisational deployments.',
+    keyCapabilities: [
+      {
+        title: 'Accredited Voter Register Verification',
+        description:
+          'Import official member or student matriculation registers and verify eligibility before a ballot opens—ensuring strictly accredited participation.',
+      },
+      {
+        title: 'One Member, One Ballot Enforcement',
+        description:
+          'Cryptographically tracked single-use voter sessions guarantee each accredited voter casts exactly one ballot per electoral position.',
+      },
+      {
+        title: 'Live Results & Turnout Dashboard',
+        description:
+          'Electoral committees and accredited observers monitor real-time voter turnout percentages and transparent candidate vote tallies.',
+      },
+      {
+        title: 'Tamper-Evident Electoral Audit Trail',
+        description:
+          'Every accreditation event, ballot submission timestamp, and final result sheet is recorded in a verifiable electoral committee audit log.',
+      },
+    ],
+    featuresAndBenefits: [
+      {
+        feature: 'Verified Voter Accreditation',
+        benefit:
+          'Prevents ballot stuffing, impersonation, and unaccredited submissions across campus or member elections.',
+      },
+      {
+        feature: 'Zero Queue, Remote Participation',
+        benefit:
+          'Students, association fellows, and cooperative members vote securely from their phone or laptop without physical polling queues.',
+      },
+      {
+        feature: 'Instant Final Result Sheets',
+        benefit:
+          'Eliminates overnight manual ballot counting disputes with immediate, auditable candidate tallies as soon as polls close.',
+      },
+      {
+        feature: 'Flexible Election Plans',
+        benefit:
+          'Start quickly online via electionultra.com—free to sign up, pay per election, or adopt an institutional subscription.',
+      },
+    ],
+    targetUsers: [
+      'Student Union Governments (SUG), Faculty, and Departmental Electoral Committees',
+      'Alumni Associations, Clubs, and Professional Bodies conducting board elections',
+      'Cooperative Societies and Staff Multipurpose Unions',
+      'Churches, Faith Groups, and Community Organisations',
+    ],
+    deploymentModels: [
+      {
+        mode: 'Cloud SaaS (electionultra.com)',
+        detail:
+          'Launch self-service or guided online elections immediately with verified voter registers and live dashboards.',
+      },
+      {
+        mode: 'Dedicated Institutional Deployment',
+        detail:
+          'Custom-branded institutional subdomain or campus portal integration connected to student/member records.',
+      },
+    ],
+    implementationSteps: [
+      {
+        step: '01',
+        title: 'Register Creation & Electoral Setup',
+        description:
+          'Configure offices, candidate profiles, voting schedule windows, and electoral committee permissions.',
+      },
+      {
+        step: '02',
+        title: 'Voter Register Upload & Accreditation',
+        description:
+          'Upload eligible student matric numbers or member IDs with email/OTP verification rules.',
+      },
+      {
+        step: '03',
+        title: 'Committee Dry Run & Live Poll Open',
+        description:
+          'Validate test ballots with electoral officers, open polls on schedule, and track live turnout safely.',
+      },
+      {
+        step: '04',
+        title: 'Poll Closure & Signed Result Sheet',
+        description:
+          'Lock voting automatically at closing time and export certified result sheets alongside the audit trail.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How does Election Ultra stop someone from voting twice?',
+        answer:
+          'Every voter is verified against the electoral committee’s accredited register and issued a single-use ballot session per post, preventing duplicate votes.',
+      },
+      {
+        question: 'Can we start using Election Ultra directly online?',
+        answer:
+          'Yes. Visit https://electionultra.com/ to create an account, configure your election, or contact Brainbench Technology for managed electoral support.',
+      },
+    ],
+  },
 ];
 
 export const INITIAL_CLIENT_SHOWCASE: ClientShowcaseRecord[] = [

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink, Search } from 'lucide-react';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useSiteData } from '../context/SiteDataContext';
 import { ProductInteractiveDemo } from '../components/ProductInteractiveDemo';
@@ -19,7 +19,7 @@ export function ProductsPage() {
   usePageMeta({
     title: 'Software Product Catalogue',
     description:
-      'Complete catalogue of Brainbench Technology’s 10 enterprise software platforms: ULTRA CBT, PORTAL PRO, LMS E-LIBRARY, Hotel Management, Hospital Management, Result Verification, O’Level Verification, Payroll, Library Management, and E-Timetable.',
+      'Complete catalogue of Brainbench Technology’s 11 enterprise software platforms: ULTRA CBT, PORTAL PRO, LMS E-LIBRARY, Election Ultra, Hotel Management, Hospital Management, Result Verification, O’Level Verification, Payroll, Library Management, and E-Timetable.',
   });
 
   const { products } = useSiteData();
@@ -161,6 +161,16 @@ export function ProductsPage() {
                           >
                             {isPreviewed ? 'Inspecting ↓' : 'Preview UI'}
                           </button>
+                          {p.externalUrl && (
+                            <a
+                              href={p.externalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300 hover:text-white"
+                            >
+                              Live App <ExternalLink className="w-3 h-3" />
+                            </a>
+                          )}
                           <Link
                             to={`/products/${p.slug}`}
                             className="inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD] hover:text-white"

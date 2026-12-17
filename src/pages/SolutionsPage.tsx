@@ -390,7 +390,7 @@ export function SolutionsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-b border-[#1C2E4A] divide-y md:divide-y-0 md:divide-x divide-[#1C2E4A]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-b border-[#1C2E4A] divide-y md:divide-y-0 md:divide-x divide-[#1C2E4A]">
             {institutionalProducts.map((p) => {
               const selected = p.slug === activeInst?.slug;
               return (
@@ -417,12 +417,24 @@ export function SolutionsPage() {
                 <p className="font-mono text-xs text-[#93C5FD]">{activeInst.category}</p>
                 <h3 className="text-2xl font-bold text-white">{activeInst.name}</h3>
                 <p className="text-sm text-slate-300 leading-relaxed">{activeInst.overview}</p>
-                <Link
-                  to={`/products/${activeInst.slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#0B4FD8] hover:bg-[#0738A1] rounded-[3px] transition-colors whitespace-nowrap"
-                >
-                  Explore {activeInst.name} <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    to={`/products/${activeInst.slug}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#0B4FD8] hover:bg-[#0738A1] rounded-[3px] transition-colors whitespace-nowrap"
+                  >
+                    Explore {activeInst.name} <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  {activeInst.externalUrl && (
+                    <a
+                      href={activeInst.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-white border border-white/25 hover:bg-white/10 rounded-[3px] transition-colors whitespace-nowrap"
+                    >
+                      Visit Live Site <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
               </div>
               <div className="lg:col-span-8">
                 <ProductInteractiveDemo

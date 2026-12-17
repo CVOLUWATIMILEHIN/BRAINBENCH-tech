@@ -61,7 +61,17 @@ const SUITE_SETS = [
       'ultra-cbt',
       'portal-pro',
       'lms-e-library',
+      'election-ultra',
+    ],
+  },
+  {
+    id: 'verification',
+    label: 'Verification & Academic',
+    slugs: [
       'olevel-result-verification-system',
+      'result-verification-system',
+      'library-management-system',
+      'e-timetable-system',
     ],
   },
   {
@@ -70,8 +80,8 @@ const SUITE_SETS = [
     slugs: [
       'hotel-management-system',
       'hospital-management-system',
-      'result-verification-system',
       'payroll-system',
+      'portal-pro',
     ],
   },
 ] as const;
@@ -84,7 +94,7 @@ export function HomePage() {
   });
 
   const { products, services, clients, articles, testimonials } = useSiteData();
-  const [activeSuiteId, setActiveSuiteId] = useState<'core' | 'enterprise'>('core');
+  const [activeSuiteId, setActiveSuiteId] = useState<'core' | 'verification' | 'enterprise'>('core');
   const [activeDemoSlug, setActiveDemoSlug] = useState<string>('ultra-cbt');
 
   const activeSuite = SUITE_SETS.find((s) => s.id === activeSuiteId) ?? SUITE_SETS[0];
@@ -494,6 +504,15 @@ export function HomePage() {
                   </li>
                   <li>
                     <Link
+                      to="/products/election-ultra"
+                      className="group flex items-center justify-between text-slate-200 hover:text-white transition-colors"
+                    >
+                      <span>Election Ultra E-Voting</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#93C5FD] group-hover:translate-x-0.5 transition-transform" />
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       to="/products/library-management-system"
                       className="group flex items-center justify-between text-slate-200 hover:text-white transition-colors"
                     >
@@ -752,13 +771,13 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* 10-Product Selector Tabs */}
+          {/* All Platforms Selector Tabs */}
           <div
             role="tablist"
             aria-label="Inspect Brainbench Software Platforms"
-            className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"
+            className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2"
           >
-            {products.slice(0, 10).map((prod) => {
+            {products.slice(0, 12).map((prod) => {
               const selected = prod.slug === activeDemoProduct?.slug;
               return (
                 <button
@@ -813,13 +832,26 @@ export function HomePage() {
                   ))}
                 </div>
 
-                <Link
-                  to={`/products/${activeDemoProduct.slug}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-semibold text-white bg-[#1D63D5] hover:bg-[#1552B8] rounded-[6px] transition-colors"
-                >
-                  Open {activeDemoProduct.name} Page
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    to={`/products/${activeDemoProduct.slug}`}
+                    className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-semibold text-white bg-[#1D63D5] hover:bg-[#1552B8] rounded-[6px] transition-colors"
+                  >
+                    Open {activeDemoProduct.name} Page
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  {activeDemoProduct.externalUrl && (
+                    <a
+                      href={activeDemoProduct.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-3 text-[13px] font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-[6px] transition-colors"
+                    >
+                      Visit Live Site
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               <div className="lg:col-span-8">

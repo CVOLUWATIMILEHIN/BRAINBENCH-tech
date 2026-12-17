@@ -32,6 +32,7 @@ export const IMAGES = {
   screenPortalPro: '/images/portal-pro.png',
   screenLmsElibrary: '/images/lms-elibrary.png',
   screenOLevelVerify: '/images/olevel-verification.png',
+  screenElectionUltra: '/assets/aistudio/image_34327ea6.png',
 
   // Real Brainbench building & facility photos mapped to existing keys
   heroEngineering: '/images/hero-slide-1-seminar.jpg',
@@ -1134,10 +1135,10 @@ export const INITIAL_AUDIT_CHECKLIST: AuditChecklistItem[] = [
   },
   {
     id: 'aud-4',
-    area: 'Software Portfolio (10 Products)',
-    item: 'ULTRA CBT, PORTAL PRO, LMS E-LIBRARY, Hotel MGT, Hospital MGT, Result Verification, O’Level Verification, Payroll, Library MGT, E-Timetable',
+    area: 'Software Portfolio (11 Products)',
+    item: 'ULTRA CBT, PORTAL PRO, LMS E-LIBRARY, Election Ultra, Hotel MGT, Hospital MGT, Result Verification, O’Level Verification, Payroll, Library MGT, E-Timetable',
     status: 'Verified',
-    notes: 'All 10 dedicated product landing pages & interactive workspace demos live. Staff can attach production screenshots and update specs via Products CMS tab.',
+    notes: 'All 11 dedicated product landing pages & interactive workspaces live, including Election Ultra (electionultra.com) and real product screenshots.',
   },
   {
     id: 'aud-5',
