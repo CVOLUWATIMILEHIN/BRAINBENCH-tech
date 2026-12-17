@@ -482,7 +482,7 @@ export function SolutionsPage() {
                         src={client.projectImage}
                         alt={`${client.name} — ${client.solutionDeployed}`}
                         referrerPolicy="no-referrer"
-                        className="w-full aspect-[16/10] object-cover"
+                        className="w-full aspect-[16/10] object-cover object-top"
                       />
                     ) : (
                       <div className="aspect-[16/10] p-8 flex flex-col justify-between text-white">

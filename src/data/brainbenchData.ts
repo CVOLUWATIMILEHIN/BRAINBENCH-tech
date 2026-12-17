@@ -1142,9 +1142,9 @@ export const INITIAL_AUDIT_CHECKLIST: AuditChecklistItem[] = [
   {
     id: 'aud-5',
     area: 'Client Showcase',
-    item: 'Verified Clients (Al-Hikmah University Ilorin, World Bank iDEAS Delivery) + Structured Pending Client Slots',
-    status: 'Pending Staff Input',
-    notes: 'Al-Hikmah University eCampus portal verified. Healthcare, Hospitality, Secondary CBT, and Enterprise client slots await official names, logos, and URLs via Client Showcase CMS tab.',
+    item: 'Verified Clients (Al-Hikmah University Ilorin, FABOTAS College, FAMSAS College of Health, EKSUTH College of Nursing Sciences, World Bank iDEAS Delivery)',
+    status: 'Verified',
+    notes: 'Al-Hikmah University, FABOTAS College (fabotascollege.edu.ng), FAMSAS College of Health (famsascollegeofhealth.edu.ng), EKSUTHCONS (ecampus.eksuthcons.edu.ng), and World Bank iDEAS Delivery verified with live links.',
   },
   {
     id: 'aud-6',

@@ -468,10 +468,12 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {verifiedClients.map((client) => (
+            {verifiedClients.map((client, idx) => (
               <article
                 key={client.id}
-                className="bg-[#FAFBFD] border border-[#E6ECF4] rounded-[12px] p-6 sm:p-7 flex flex-col justify-between hover:border-[#CCD7E8] hover:shadow-[0_10px_24px_rgba(9,26,59,0.06)] transition-all"
+                className={`bg-[#FAFBFD] border border-[#E6ECF4] rounded-[12px] p-6 sm:p-7 flex flex-col justify-between hover:border-[#CCD7E8] hover:shadow-[0_10px_24px_rgba(9,26,59,0.06)] transition-all ${
+                  verifiedClients.length % 2 === 1 && idx === 0 ? 'md:col-span-2' : ''
+                }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
