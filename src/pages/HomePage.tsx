@@ -172,7 +172,163 @@ export function HomePage() {
       </section>
 
       {/* =====================================================================
-       * 3. SPACIOUS OUR SOLUTIONS SHOWCASE + RIGHT DARK NAVY ECOSYSTEM PANEL
+       * 3. THE THREE SIDES OF BRAINBENCH: TECHNOLOGY · ACADEMY · HUB
+       * ===================================================================== */}
+      <section className="bg-white py-14 lg:py-18 border-b border-[#E6ECF4]">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2.5">
+                <span className="w-6 h-[2px] bg-[#D61F2C]" aria-hidden="true" />
+                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#D61F2C]">
+                  OUR THREE DIVISIONS
+                </p>
+              </div>
+              <h2
+                className="mt-2.5 font-extrabold text-[#0A1E44] tracking-[-0.025em] leading-[1.12] text-balance"
+                style={{ fontSize: 'clamp(1.75rem, 3vw, 2.35rem)' }}
+              >
+                Built around three interlocking pillars: Technology, Academy, and Hub.
+              </h2>
+            </div>
+            <p className="text-[14.5px] text-[#526077] leading-relaxed max-w-md">
+              We build enterprise systems, train practical technology talent, and run a solar-powered workspace at 54 Dalimore Street, Ado-Ekiti.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* 01. BRAINBENCH TECHNOLOGY (Primary Anchor Column) */}
+            <article className="lg:col-span-6 bg-[#FAFBFD] border border-[#E2E8F2] rounded-[12px] overflow-hidden flex flex-col justify-between hover:border-[#C5D2E6] transition-colors">
+              <div>
+                <div className="p-6 sm:p-8 pb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#5A687E] font-medium">
+                    <span className="font-mono font-bold text-[#0B4FD8]">01. BRAINBENCH TECHNOLOGY</span>
+                    <span>Software · Infrastructure · Verification</span>
+                  </div>
+                  <h3 className="mt-3 text-[24px] sm:text-[28px] font-extrabold text-[#0A1E44] tracking-[-0.02em] leading-[1.18]">
+                    Enterprise Software, Portals &amp; Campus Infrastructure
+                  </h3>
+                  <p className="mt-3 text-[14.5px] text-[#526077] leading-relaxed">
+                    Proprietary suites—including ULTRA CBT, PORTAL PRO, LMS E-LIBRARY, O’Level Verification, Hospital, Hotel, and Payroll systems—backed by custom web engineering, structured campus LAN, CCTV, solar power, and verified hardware supply.
+                  </p>
+                </div>
+
+                <div className="px-6 sm:px-8">
+                  <div className="rounded-[8px] overflow-hidden border border-[#DCE4F0] bg-white">
+                    <img
+                      src={IMAGES.screenPortalPro}
+                      alt="PORTAL PRO and Brainbench Technology software engineering suite"
+                      referrerPolicy="no-referrer"
+                      className="w-full aspect-[16/10] object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="px-6 sm:px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-[12.5px] font-medium text-[#5A687E]">
+                  {products.length} Platforms · {services.length} Engineering Practices
+                </p>
+                <Link
+                  to="/solutions"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold text-white bg-[#09204A] hover:bg-[#0E2E68] rounded-[6px] transition-colors whitespace-nowrap shrink-0"
+                >
+                  Explore Technology Aspect
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </article>
+
+            {/* 02 & 03: ACADEMY & HUB STACKED RIGHT COLUMN */}
+            <div className="lg:col-span-6 flex flex-col gap-6">
+              {/* 02. BRAINBENCH ACADEMY */}
+              <article className="flex-1 bg-white border border-[#E2E8F2] rounded-[12px] overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-[#C5D2E6] transition-colors">
+                <div className="sm:col-span-5 relative min-h-[200px] bg-[#061A3E]">
+                  <img
+                    src={IMAGES.academyTraining}
+                    alt="Brainbench Academy cohorts training in Ado-Ekiti"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-left"
+                  />
+                </div>
+                <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <p className="text-[12px] font-medium text-[#5A687E]">
+                      <span className="font-mono font-bold text-[#D61F2C]">02. BRAINBENCH ACADEMY</span>
+                      {' · '}
+                      <span>Onsite &amp; Online</span>
+                    </p>
+                    <h3 className="mt-2 text-[21px] font-extrabold text-[#0A1E44] tracking-[-0.015em] leading-[1.2]">
+                      Practical Tech Training &amp; Career Cohorts
+                    </h3>
+                    <p className="mt-2.5 text-[13.5px] text-[#526077] leading-relaxed">
+                      Hands-on tracks in Front-End, Back-End, Mobile App Development, Data Analytics, Product Design, and Cyber Security—including World Bank-supported iDEAS Project cohorts.
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-[#EAEFF6] flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-[12px] text-[#5A687E]">
+                      bbtechng.vercel.app
+                    </span>
+                    <a
+                      href={COMPANY_INFO.academyDomain}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-[12.5px] font-semibold text-white bg-[#D61F2C] hover:bg-[#B81824] rounded-[6px] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Visit Academy
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              {/* 03. BRAINBENCH HUB */}
+              <article className="flex-1 bg-[#061A3E] text-white border border-[#143060] rounded-[12px] overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+                <div className="sm:col-span-5 relative min-h-[200px] bg-[#04122B]">
+                  <img
+                    src={IMAGES.hubWorkspace}
+                    alt="Brainbench Hub co-working desks and workspace at 54 Dalimore Street"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <p className="text-[12px] font-medium text-slate-300">
+                      <span className="font-mono font-bold text-[#93C5FD]">03. BRAINBENCH HUB</span>
+                      {' · '}
+                      <span>54 Dalimore Street</span>
+                    </p>
+                    <h3 className="mt-2 text-[21px] font-extrabold text-white tracking-[-0.015em] leading-[1.2]">
+                      Solar-Powered Co-Working &amp; Innovation Hub
+                    </h3>
+                    <p className="mt-2.5 text-[13.5px] text-slate-300 leading-relaxed">
+                      Inverter-backed workspaces, high-speed connectivity, and training rooms where developers, founders, remote staff, and students work alongside active engineers.
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-white/12 flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-[12px] text-slate-300 tabular-nums">
+                      Mon–Fri · 09:00–18:00 WAT
+                    </span>
+                    <Link
+                      to="/hub"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-[12.5px] font-semibold text-[#061A3E] bg-white hover:bg-[#E2ECFA] rounded-[6px] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Explore &amp; Book Hub
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+       * 4. SPACIOUS OUR SOLUTIONS SHOWCASE + RIGHT DARK NAVY ECOSYSTEM PANEL
        *    + FULL-WIDTH VERIFIED CAPABILITIES STRIP
        * ===================================================================== */}
       <section className="bg-[#FAFBFD] pt-4 pb-16 lg:pb-20 border-b border-[#E6ECF4]">
@@ -736,91 +892,6 @@ export function HomePage() {
                 </p>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-       * 7. BRAINBENCH ACADEMY & BRAINBENCH HUB SPLIT SHOWCASE
-       * ===================================================================== */}
-      <section className="bg-[#FAFBFD] py-18 lg:py-22 border-b border-[#E6ECF4]">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Brainbench Academy */}
-            <article className="bg-white border border-[#E6ECF4] rounded-[12px] overflow-hidden shadow-[0_4px_20px_rgba(9,26,59,0.04)] flex flex-col justify-between">
-              <div className="p-7 sm:p-8">
-                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#0B4FD8]">
-                  BRAINBENCH ACADEMY · BBTECHNG.VERCEL.APP
-                </p>
-                <h2 className="mt-2 text-[26px] sm:text-[30px] font-extrabold text-[#0A1E44] tracking-[-0.025em] leading-[1.15]">
-                  Practical Technology Training &amp; Career Cohorts
-                </h2>
-                <p className="mt-3 text-[14.5px] text-[#526077] leading-relaxed">
-                  Hands-on onsite and online instruction across Front-End, Back-End, Mobile App Development, Data Analytics, Product Design, and Cyber Security—including delivery under the World Bank-supported iDEAS Project.
-                </p>
-              </div>
-              <div className="px-7 sm:px-8 pb-7 sm:pb-8">
-                <div className="rounded-[8px] overflow-hidden border border-[#E6ECF4]">
-                  <img
-                    src={IMAGES.academyTraining}
-                    alt="Brainbench Academy instructor guiding learners in software development"
-                    referrerPolicy="no-referrer"
-                    className="w-full aspect-[16/9] object-cover object-left"
-                  />
-                </div>
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-[12px] font-semibold text-[#5A687E]">
-                    Morning &amp; Evening Cohorts · Beginner Accessible
-                  </span>
-                  <a
-                    href={COMPANY_INFO.academyDomain}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#0A1E44] hover:text-[#D61F2C] transition-colors"
-                  >
-                    Visit Brainbench Academy
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            {/* Brainbench Hub */}
-            <article className="bg-[#061A3E] text-white border border-[#143060] rounded-[12px] overflow-hidden shadow-[0_10px_30px_rgba(6,22,56,0.15)] flex flex-col justify-between">
-              <div className="p-7 sm:p-8">
-                <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#FCA5A5]">
-                  BRAINBENCH HUB · 54 DALIMORE STREET, ADO-EKITI
-                </p>
-                <h2 className="mt-2 text-[26px] sm:text-[30px] font-extrabold text-white tracking-[-0.025em] leading-[1.15]">
-                  Engineered Co-Working &amp; Innovation Workspace
-                </h2>
-                <p className="mt-3 text-[14.5px] text-slate-300 leading-relaxed">
-                  Powered by commercial solar/inverter backup and dependable connectivity, Brainbench Hub gives remote professionals, startups, and students a focused workspace beside active engineers.
-                </p>
-              </div>
-              <div className="px-7 sm:px-8 pb-7 sm:pb-8">
-                <div className="rounded-[8px] overflow-hidden border border-white/15">
-                  <img
-                    src={IMAGES.hubWorkspace}
-                    alt="Brainbench Hub collaborative technology workspace in Ado-Ekiti"
-                    referrerPolicy="no-referrer"
-                    className="w-full aspect-[16/9] object-cover"
-                  />
-                </div>
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-[12px] font-semibold text-slate-300">
-                    Mon–Fri, 09:00–18:00 WAT · Desks &amp; Training Rooms
-                  </span>
-                  <Link
-                    to="/hub"
-                    className="inline-flex items-center gap-1.5 text-[13px] font-bold text-white hover:text-[#93C5FD] transition-colors"
-                  >
-                    Book Brainbench Hub
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-            </article>
           </div>
         </div>
       </section>

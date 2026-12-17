@@ -460,8 +460,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       </ul>
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] text-slate-400 mb-3">SUBSIDIARIES</p>
+                      <p className="font-mono text-[10px] text-slate-400 mb-3">THE 3 SIDES OF BRAINBENCH</p>
                       <ul className="space-y-2.5 text-sm">
+                        <li>
+                          <Link to="/solutions" className="font-medium text-[#091A3B] hover:text-[#0B4FD8]">
+                            01. Brainbench Technology
+                          </Link>
+                        </li>
                         <li>
                           <a
                             href={COMPANY_INFO.academyDomain}
@@ -469,13 +474,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 font-medium text-[#091A3B] hover:text-[#0B4FD8]"
                           >
-                            Brainbench Academy
+                            02. Brainbench Academy
                             <ExternalLink className="w-3 h-3 text-slate-400" />
                           </a>
                         </li>
                         <li>
                           <Link to="/hub" className="font-medium text-[#091A3B] hover:text-[#0B4FD8]">
-                            Brainbench Hub
+                            03. Brainbench Hub
                           </Link>
                         </li>
                       </ul>
@@ -719,16 +724,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="lg:col-span-3 py-10 lg:py-14 lg:pl-8 border-t lg:border-t-0 border-[#162C54]">
-              <p className="font-mono text-[11px] text-slate-400 mb-5">INSTITUTION</p>
+              <p className="font-mono text-[11px] text-slate-400 mb-5">3 DIVISIONS &amp; INSTITUTION</p>
               <ul className="space-y-3 text-sm">
                 <li>
-                  <Link to="/about" className="text-slate-400 hover:text-white transition-colors">
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/team" className="text-slate-400 hover:text-white transition-colors">
-                    Our Team &amp; Staff
+                  <Link to="/solutions" className="text-slate-300 font-medium hover:text-white transition-colors">
+                    Brainbench Technology
                   </Link>
                 </li>
                 <li>
@@ -736,15 +736,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     href={COMPANY_INFO.academyDomain}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 text-slate-300 font-medium hover:text-white transition-colors"
                   >
                     Brainbench Academy
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </li>
                 <li>
-                  <Link to="/hub" className="text-slate-400 hover:text-white transition-colors">
+                  <Link to="/hub" className="text-slate-300 font-medium hover:text-white transition-colors">
                     Brainbench Hub
+                  </Link>
+                </li>
+                <li className="pt-1 border-t border-white/10">
+                  <Link to="/about" className="text-slate-400 hover:text-white transition-colors">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/team" className="text-slate-400 hover:text-white transition-colors">
+                    Our Team &amp; Staff
                   </Link>
                 </li>
                 <li>
