@@ -3,6 +3,7 @@ import { SiteDataProvider } from './context/SiteDataContext';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
+import { TeamPage } from './pages/TeamPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { SolutionsPage } from './pages/SolutionsPage';
@@ -18,7 +19,6 @@ import { ContactPage } from './pages/ContactPage';
 import { HelpCentrePage } from './pages/HelpCentrePage';
 import { FaqPage } from './pages/FaqPage';
 import { PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
-import { AdminPortalPage } from './pages/AdminPortalPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
@@ -30,6 +30,7 @@ export default function App() {
             {/* Primary Routes */}
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/team" element={<TeamPage />} />
             <Route path="/solutions" element={<SolutionsPage />} />
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/products/:slug" element={<ProductDetailPage />} />
@@ -46,7 +47,6 @@ export default function App() {
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms" element={<TermsPage />} />
-            <Route path="/admin" element={<AdminPortalPage />} />
 
             {/* Legacy URL Redirects preserving existing bbtechng.com links */}
             <Route path="/about-us" element={<Navigate to="/about" replace />} />
@@ -59,6 +59,8 @@ export default function App() {
             <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
             <Route path="/brainbench-academy" element={<Navigate to="/academy" replace />} />
             <Route path="/brainbench-hub" element={<Navigate to="/hub" replace />} />
+            <Route path="/our-team" element={<Navigate to="/team" replace />} />
+            <Route path="/staff" element={<Navigate to="/team" replace />} />
 
             {/* Custom 404 */}
             <Route path="*" element={<NotFoundPage />} />

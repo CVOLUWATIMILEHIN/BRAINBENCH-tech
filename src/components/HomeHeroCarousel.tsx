@@ -13,8 +13,8 @@ interface HeroSlideConfig {
   line2Prefix: string;
   redEmphasis: string;
   description: string;
-  primaryCta: { label: string; to: string };
-  secondaryCta: { label: string; to: string };
+  primaryCta: { label: string; to: string; external?: boolean };
+  secondaryCta: { label: string; to: string; external?: boolean };
   image: string;
   imageAlt: string;
   imagePosition: string;
@@ -85,7 +85,7 @@ const HERO_SLIDES: HeroSlideConfig[] = [
     redEmphasis: 'Classroom.',
     description:
       'Building job-ready engineers, data analysts, and designers at Brainbench Academy—including World Bank-supported iDEAS cohorts—alongside our solar-backed Hub in Ado-Ekiti.',
-    primaryCta: { label: 'Explore Academy', to: '/academy' },
+    primaryCta: { label: 'Explore Academy', to: 'https://bbtechng.vercel.app/', external: true },
     secondaryCta: { label: 'Book Brainbench Hub', to: '/hub' },
     image: IMAGES.heroSlide5,
     imageAlt: 'The Edge Beyond The Classroom technology session at Brainbench Technology',
@@ -294,13 +294,25 @@ export function HomeHeroCarousel() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <Link
-                  to={slide.primaryCta.to}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-[13.5px] font-semibold text-white bg-[#D61F2C] hover:bg-[#B81823] rounded-[6px] transition-colors whitespace-nowrap shadow-[0_6px_20px_rgba(214,31,44,0.3)]"
-                >
-                  {slide.primaryCta.label}
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                {slide.primaryCta.external ? (
+                  <a
+                    href={slide.primaryCta.to}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 text-[13.5px] font-semibold text-white bg-[#D61F2C] hover:bg-[#B81823] rounded-[6px] transition-colors whitespace-nowrap shadow-[0_6px_20px_rgba(214,31,44,0.3)]"
+                  >
+                    {slide.primaryCta.label}
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <Link
+                    to={slide.primaryCta.to}
+                    className="inline-flex items-center gap-2 px-6 py-3.5 text-[13.5px] font-semibold text-white bg-[#D61F2C] hover:bg-[#B81823] rounded-[6px] transition-colors whitespace-nowrap shadow-[0_6px_20px_rgba(214,31,44,0.3)]"
+                  >
+                    {slide.primaryCta.label}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
                 <Link
                   to={slide.secondaryCta.to}
                   className="inline-flex items-center justify-center px-6 py-3.5 text-[13.5px] font-semibold text-white border border-white/45 hover:border-white hover:bg-white/10 rounded-[6px] transition-colors whitespace-nowrap"

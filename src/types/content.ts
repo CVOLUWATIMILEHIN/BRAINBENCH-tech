@@ -131,14 +131,22 @@ export interface InsightArticle {
   body: string[];
 }
 
+export type TeamTier =
+  | 'Executive Leadership'
+  | 'Departmental Heads'
+  | 'Engineering & Operations Staff'
+  | 'NYSC Corps Members';
+
 export interface TeamMember {
   id: string;
   name: string;
   role: string;
   department: string;
+  tier: TeamTier;
   bio: string;
   initials: string;
   photoStatus: 'verified' | 'pending-upload';
+  isNamedProfile?: boolean;
 }
 
 export interface VerifiedTestimonial {

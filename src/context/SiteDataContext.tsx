@@ -56,7 +56,7 @@ interface SiteDataContextValue {
   resetDemoData: () => void;
 }
 
-const STORAGE_KEY = 'brainbench_cms_state_v4';
+const STORAGE_KEY = 'brainbench_cms_state_v10';
 
 interface PersistedState {
   products: ProductItem[];

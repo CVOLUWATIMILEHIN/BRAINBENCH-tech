@@ -355,13 +355,15 @@ export function HomePage() {
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      to="/academy"
+                    <a
+                      href={COMPANY_INFO.academyDomain}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group flex items-center justify-between text-slate-200 hover:text-white transition-colors"
                     >
-                      <span>Brainbench Academy &amp; Hub</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#93C5FD] group-hover:translate-x-0.5 transition-transform" />
-                    </Link>
+                      <span>Brainbench Academy Portal</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-[#93C5FD] group-hover:translate-x-0.5 transition-transform" />
+                    </a>
                   </li>
                 </ul>
               </div>
@@ -746,7 +748,7 @@ export function HomePage() {
             <article className="bg-white border border-[#E6ECF4] rounded-[12px] overflow-hidden shadow-[0_4px_20px_rgba(9,26,59,0.04)] flex flex-col justify-between">
               <div className="p-7 sm:p-8">
                 <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[#0B4FD8]">
-                  BRAINBENCH ACADEMY · BBA.COM.NG
+                  BRAINBENCH ACADEMY · BBTECHNG.VERCEL.APP
                 </p>
                 <h2 className="mt-2 text-[26px] sm:text-[30px] font-extrabold text-[#0A1E44] tracking-[-0.025em] leading-[1.15]">
                   Practical Technology Training &amp; Career Cohorts
@@ -768,13 +770,15 @@ export function HomePage() {
                   <span className="text-[12px] font-semibold text-[#5A687E]">
                     Morning &amp; Evening Cohorts · Beginner Accessible
                   </span>
-                  <Link
-                    to="/academy"
+                  <a
+                    href={COMPANY_INFO.academyDomain}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#0A1E44] hover:text-[#D61F2C] transition-colors"
                   >
-                    Explore Academy
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                    Visit Brainbench Academy
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
                 </div>
               </div>
             </article>

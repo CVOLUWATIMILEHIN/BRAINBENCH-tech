@@ -184,48 +184,56 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 4. Verified Leadership Directory (Horizontal Editorial Rows — Zero Tiny Box Grid) */}
+      {/* 4. Verified Leadership Directory + Link to Full Team & NYSC Directory */}
       <section className="bg-white py-20 lg:py-24 border-b border-[#E2E6ED]">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-end">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs text-[#C81E2B] mb-2">LEADERSHIP &amp; DEPARTMENT LEADS</p>
               <h2 className="text-3xl sm:text-4xl font-bold text-[#09111E] tracking-tight">
-                Verified specialists accountable for every division.
+                Executive leadership and division heads accountable for delivery.
               </h2>
             </div>
-            <div className="lg:col-span-5 lg:text-right">
-              <p className="text-xs text-slate-500">
-                Verified roster from bbtechng.com. Official studio portraits can be uploaded in the Staff Content Portal.
-              </p>
+            <div className="lg:col-span-5 lg:text-right flex lg:justify-end">
+              <Link
+                to="/team"
+                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#09204A] hover:bg-[#0B4FD8] rounded-[6px] transition-colors whitespace-nowrap"
+              >
+                View Full Team, Staff &amp; NYSC Roster <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
 
           <div className="border-t border-[#E2E6ED] divide-y divide-[#E2E6ED]">
-            {team.map((member, idx) => (
-              <div
-                key={member.id}
-                className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start"
-              >
-                <div className="md:col-span-1 flex items-center gap-4">
-                  <div className="w-14 h-14 bg-[#071120] text-white flex items-center justify-center font-mono text-base font-bold shrink-0">
-                    {member.initials}
+            {team
+              .filter(
+                (m) =>
+                  m.tier === 'Executive Leadership' || m.tier === 'Departmental Heads'
+              )
+              .map((member, idx) => (
+                <div
+                  key={member.id}
+                  className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start"
+                >
+                  <div className="md:col-span-1 flex items-center gap-4">
+                    <div className="w-14 h-14 bg-[#071120] text-white flex items-center justify-center font-mono text-base font-bold shrink-0">
+                      {member.initials}
+                    </div>
+                  </div>
+                  <div className="md:col-span-4">
+                    <p className="font-mono text-[11px] text-[#0B4FD8]">
+                      0{idx + 1} · {member.department.toUpperCase()}
+                    </p>
+                    <h3 className="text-xl font-bold text-[#09111E] mt-1">{member.name}</h3>
+                    <p className="text-sm font-medium text-slate-500 mt-0.5">{member.role}</p>
+                  </div>
+                  <div className="md:col-span-7">
+                    <p className="text-sm sm:text-base text-[#435066] leading-relaxed max-w-2xl">
+                      {member.bio}
+                    </p>
                   </div>
                 </div>
-                <div className="md:col-span-4">
-                  <p className="font-mono text-[11px] text-[#0B4FD8]">
-                    0{idx + 1} · {member.department.toUpperCase()}
-                  </p>
-                  <h3 className="text-xl font-bold text-[#09111E] mt-1">{member.name}</h3>
-                  <p className="text-sm font-medium text-slate-500 mt-0.5">{member.role}</p>
-                </div>
-                <div className="md:col-span-7">
-                  <p className="text-sm sm:text-base text-[#435066] leading-relaxed max-w-2xl">
-                    {member.bio}
-                  </p>
-                </div>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </section>

@@ -611,23 +611,23 @@ export function SolutionsPage() {
             </div>
           )}
 
-          {/* Structured CMS Empty Client Slots (Transparently Labelled for Future Population) */}
+          {/* Additional Sector Deployment Categories */}
           {pendingSlots.length > 0 && (
             <div className="mt-14">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#E2E6ED]">
                 <div>
                   <p className="font-mono text-xs text-slate-500">
-                    STRUCTURED CMS CLIENT REGISTRY · PENDING OFFICIAL SIGN-OFF
+                    SECTOR DEPLOYMENT DIRECTORY
                   </p>
                   <h3 className="text-xl font-bold text-[#09111E] mt-1">
-                    Additional Institutional &amp; Sector Deployment Slots
+                    Additional Institutional &amp; Sector Deployments
                   </h3>
                 </div>
                 <Link
-                  to="/admin"
+                  to="/contact"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B4FD8] hover:text-[#0738A1] whitespace-nowrap"
                 >
-                  Populate verified client records in Staff Portal <ArrowUpRight className="w-3.5 h-3.5" />
+                  Request an Institutional Reference <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
@@ -639,21 +639,18 @@ export function SolutionsPage() {
                   >
                     <div>
                       <p className="font-mono text-[10px] text-[#C81E2B]">
-                        {slot.slotLabel ?? 'AWAITING OFFICIAL CLIENT ENTRY'}
+                        {slot.industryCategory.toUpperCase()}
                       </p>
                       <h4 className="text-base font-bold text-[#09111E] mt-2">
                         {slot.solutionDeployed}
                       </h4>
-                      <p className="font-mono text-[11px] text-slate-500 mt-0.5">
-                        Sector: {slot.industryCategory}
-                      </p>
                       <p className="mt-3 text-xs sm:text-sm text-[#435066] leading-relaxed">
                         {slot.description}
                       </p>
                     </div>
                     <div className="pt-4 border-t border-[#E2E6ED] flex items-center justify-between text-xs">
                       <span className="font-mono text-slate-500">
-                        Logo · Official URL · Description ready in CMS
+                        Verified references shared upon enquiry
                       </span>
                       <Link
                         to="/contact"

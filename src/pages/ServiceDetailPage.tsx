@@ -64,12 +64,14 @@ export function ServiceDetailPage() {
                 Request Consultation <ArrowRight className="w-4 h-4" />
               </a>
               {service.slug === 'education-training' && (
-                <Link
-                  to="/academy"
+                <a
+                  href={COMPANY_INFO.academyDomain}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm font-semibold text-[#09111E] hover:text-[#0B4FD8] whitespace-nowrap"
                 >
-                  Open Brainbench Academy →
-                </Link>
+                  Visit Brainbench Academy ↗
+                </a>
               )}
               {service.slug === 'brainbench-hub-workspace' && (
                 <Link

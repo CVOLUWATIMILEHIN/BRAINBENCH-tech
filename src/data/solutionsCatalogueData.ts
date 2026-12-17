@@ -1245,7 +1245,7 @@ export const INITIAL_CLIENT_SHOWCASE: ClientShowcaseRecord[] = [
   {
     id: 'client-ideas-academy',
     name: 'World Bank-Supported iDEAS Project Delivery',
-    officialUrl: 'https://bba.com.ng',
+    officialUrl: 'https://bbtechng.vercel.app/',
     solutionDeployed: 'Digital Skills Training Portal & Technical Capacity Delivery',
     industryCategory: 'Digital Platforms & Institutional Systems',
     description:
@@ -1263,11 +1263,11 @@ export const INITIAL_CLIENT_SHOWCASE: ClientShowcaseRecord[] = [
     solutionDeployed: 'Hospital Management System',
     industryCategory: 'Healthcare Technology',
     description:
-      'Structured client record slot reserved for an official hospital or clinic deployment. Authorised Brainbench staff can add the verified client name, official website URL, logo, and project summary via the Staff Content Portal.',
+      'Healthcare deployment references for clinics and medical centres operating Brainbench Hospital Management System are shared directly during institutional consultations.',
     displayOrder: 3,
     featured: false,
     verificationStatus: 'slot-pending',
-    slotLabel: 'HEALTHCARE DEPLOYMENT RECORD — AWAITING OFFICIAL CLIENT ENTRY',
+    slotLabel: 'HEALTHCARE TECHNOLOGY DEPLOYMENTS',
   },
   {
     id: 'slot-hospitality-pending',
@@ -1276,11 +1276,11 @@ export const INITIAL_CLIENT_SHOWCASE: ClientShowcaseRecord[] = [
     solutionDeployed: 'Hotel Management System',
     industryCategory: 'Hospitality Technology',
     description:
-      'Structured client record slot reserved for an official hotel or hospitality group deployment. Populate with verified organisation details, approved logo, and official website link in the Staff Content Portal.',
+      'Hospitality deployment references for hotels, lodges, and suites using Brainbench Hotel Management System are available upon request.',
     displayOrder: 4,
     featured: false,
     verificationStatus: 'slot-pending',
-    slotLabel: 'HOSPITALITY DEPLOYMENT RECORD — AWAITING OFFICIAL CLIENT ENTRY',
+    slotLabel: 'HOSPITALITY TECHNOLOGY DEPLOYMENTS',
   },
   {
     id: 'slot-cbt-verify-pending',
@@ -1289,11 +1289,11 @@ export const INITIAL_CLIENT_SHOWCASE: ClientShowcaseRecord[] = [
     solutionDeployed: 'ULTRA CBT & Result Verification Systems',
     industryCategory: 'Education Technology',
     description:
-      'Structured client record slot reserved for verified secondary schools, tertiary institutions, or accredited CBT centres using ULTRA CBT, Result Verification, or O’Level Result Verification.',
+      'Institutional deployment references for secondary schools, tertiary institutions, and CBT centres running ULTRA CBT, Result Verification, or O’Level Result Verification.',
     displayOrder: 5,
     featured: false,
     verificationStatus: 'slot-pending',
-    slotLabel: 'ASSESSMENT & VERIFICATION CLIENT RECORD — AWAITING OFFICIAL CLIENT ENTRY',
+    slotLabel: 'ASSESSMENT & VERIFICATION DEPLOYMENTS',
   },
   {
     id: 'slot-enterprise-payroll-pending',
@@ -1302,10 +1302,10 @@ export const INITIAL_CLIENT_SHOWCASE: ClientShowcaseRecord[] = [
     solutionDeployed: 'Payroll System & Enterprise Infrastructure',
     industryCategory: 'Enterprise & Business Management',
     description:
-      'Structured client record slot reserved for verified corporate or public-sector clients deploying Brainbench Payroll System, LAN/solar infrastructure, or custom enterprise systems.',
+      'Enterprise deployment references for organisations operating Brainbench Payroll System, LAN/solar infrastructure, or custom software systems.',
     displayOrder: 6,
     featured: false,
     verificationStatus: 'slot-pending',
-    slotLabel: 'ENTERPRISE DEPLOYMENT RECORD — AWAITING OFFICIAL CLIENT ENTRY',
+    slotLabel: 'ENTERPRISE DEPLOYMENTS',
   },
 ];

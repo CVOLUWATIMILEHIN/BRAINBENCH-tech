@@ -47,7 +47,7 @@ export function AcademyPage() {
           <div className="lg:col-span-6 px-5 sm:px-8 py-16 lg:py-22 lg:pr-12 flex flex-col justify-between">
             <div>
               <p className="font-mono text-xs text-[#0B4FD8] mb-4">
-                BRAINBENCH ACADEMY · BBA.COM.NG
+                BRAINBENCH ACADEMY · BBTECHNG.VERCEL.APP
               </p>
               <h1
                 className="font-bold text-[#09111E] tracking-[-0.035em] leading-[1.04]"
@@ -62,16 +62,18 @@ export function AcademyPage() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href="#enrolment-form"
+                href={COMPANY_INFO.academyDomain}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#0B4FD8] hover:bg-[#0738A1] rounded-[3px] whitespace-nowrap"
               >
-                Apply for Next Cohort <ArrowRight className="w-4 h-4" />
+                Visit Academy Portal <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#syllabus"
+                href="#enrolment-form"
                 className="text-sm font-semibold text-[#09111E] hover:text-[#0B4FD8] whitespace-nowrap"
               >
-                Inspect Syllabus ↓
+                Apply Below ↓
               </a>
             </div>
           </div>

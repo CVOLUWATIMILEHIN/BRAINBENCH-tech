@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink, Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { COMPANY_INFO, SOLUTION_INDUSTRY_META } from '../data/brainbenchData';
 import { useSiteData } from '../context/SiteDataContext';
@@ -175,6 +175,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-expanded={openMenu === 'company'}
               className={`relative inline-flex items-center gap-1 h-[74px] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isActivePrefix('/about') ||
+                isActivePrefix('/team') ||
                 isActivePrefix('/academy') ||
                 isActivePrefix('/hub') ||
                 isActivePrefix('/projects') ||
@@ -442,6 +443,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                           </Link>
                         </li>
                         <li>
+                          <Link to="/team" className="font-medium text-[#091A3B] hover:text-[#0B4FD8]">
+                            Our Team &amp; Leadership
+                          </Link>
+                        </li>
+                        <li>
                           <Link to="/projects" className="font-medium text-[#091A3B] hover:text-[#0B4FD8]">
                             Projects &amp; Case Studies
                           </Link>
@@ -457,9 +463,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       <p className="font-mono text-[10px] text-slate-400 mb-3">SUBSIDIARIES</p>
                       <ul className="space-y-2.5 text-sm">
                         <li>
-                          <Link to="/academy" className="font-medium text-[#091A3B] hover:text-[#0B4FD8]">
+                          <a
+                            href={COMPANY_INFO.academyDomain}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-medium text-[#091A3B] hover:text-[#0B4FD8]"
+                          >
                             Brainbench Academy
-                          </Link>
+                            <ExternalLink className="w-3 h-3 text-slate-400" />
+                          </a>
                         </li>
                         <li>
                           <Link to="/hub" className="font-medium text-[#091A3B] hover:text-[#0B4FD8]">
@@ -479,11 +491,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
                         <li>
                           <Link to="/terms" className="font-medium text-[#091A3B] hover:text-[#0B4FD8]">
                             Terms &amp; Conditions
-                          </Link>
-                        </li>
-                        <li>
-                          <Link to="/admin" className="font-medium text-[#091A3B] hover:text-[#0B4FD8]">
-                            Staff Content Portal
                           </Link>
                         </li>
                       </ul>
@@ -596,9 +603,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 )}
               </div>
 
-              <Link to="/academy" className="block py-3.5 text-base font-bold text-[#091A3B]">
-                Brainbench Academy
-              </Link>
+              <a
+                href={COMPANY_INFO.academyDomain}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between py-3.5 text-base font-bold text-[#091A3B]"
+              >
+                <span>Brainbench Academy</span>
+                <ExternalLink className="w-4 h-4 text-slate-400" />
+              </a>
               <Link to="/hub" className="block py-3.5 text-base font-bold text-[#091A3B]">
                 Brainbench Hub
               </Link>
@@ -611,12 +624,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <Link to="/about" className="block py-3.5 text-base font-bold text-[#091A3B]">
                 About Brainbench
               </Link>
+              <Link to="/team" className="block py-3.5 text-base font-bold text-[#091A3B]">
+                Our Team &amp; Staff
+              </Link>
 
               <div className="py-4 grid grid-cols-2 gap-3 text-sm text-[#4B5B73]">
                 <Link to="/help" className="py-1.5">Help Centre</Link>
                 <Link to="/faq" className="py-1.5">FAQs</Link>
                 <Link to="/privacy-policy" className="py-1.5">Privacy Policy</Link>
-                <Link to="/admin" className="py-1.5">Staff Portal</Link>
+                <Link to="/terms" className="py-1.5">Terms &amp; Conditions</Link>
               </div>
 
               <div className="pt-5">
@@ -711,9 +727,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/academy" className="text-slate-400 hover:text-white transition-colors">
-                    Brainbench Academy
+                  <Link to="/team" className="text-slate-400 hover:text-white transition-colors">
+                    Our Team &amp; Staff
                   </Link>
+                </li>
+                <li>
+                  <a
+                    href={COMPANY_INFO.academyDomain}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+                  >
+                    Brainbench Academy
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
                 </li>
                 <li>
                   <Link to="/hub" className="text-slate-400 hover:text-white transition-colors">
@@ -766,9 +793,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
               >
                 WhatsApp Desk
               </a>
-              <Link to="/admin" className="hover:text-white transition-colors">
-                Staff Portal
-              </Link>
             </div>
           </div>
         </div>
